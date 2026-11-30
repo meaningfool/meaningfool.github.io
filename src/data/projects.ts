@@ -4,6 +4,7 @@
 // Which articles belong to which project is kept here, by article id (the file name without its date), because the
 // articles' frontmatter in meaningfool-writing has no field for it.
 import type { ImageMetadata } from 'astro';
+import boundaryModel from '../assets/projects/boundary-model.jpg';
 import voiceTodos from '../assets/projects/voice-todos.jpg';
 import agentSdks from '../assets/projects/agent-sdks.jpg';
 import dataLineage from '../assets/projects/data-lineage.jpg';
@@ -13,7 +14,7 @@ export interface Project {
 	name: string;
 	/** A shorter name, for narrow columns such as the home's Writing list. */
 	shortName: string;
-	type: 'App' | 'Report';
+	type: 'App' | 'Report' | 'Skills';
 	/** The month it came out, as YYYY-MM. */
 	date: string;
 	/** One line that says what it is. */
@@ -28,6 +29,18 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+	{
+		slug: 'boundary-model',
+		name: 'Boundary Model',
+		shortName: 'Boundary Model',
+		type: 'Skills',
+		date: '2026-11',
+		description: 'Agent skills that take an idea to a spec, with a shared map of your system.',
+		link: 'https://boundary-map.meaningfool.net/',
+		linkText: 'Read the docs',
+		screenshot: boundaryModel,
+		articles: [],
+	},
 	{
 		slug: 'voice-todos',
 		name: 'Voice Todos',
